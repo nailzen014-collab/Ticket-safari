@@ -15,6 +15,11 @@ class CheckRole
      */
     public function handle(Request $request, Closure $next): Response
     {
+        $umur = $request->query('umur');
+        if(!$request->has('umur') || $umur < 18) {
+            return response()->json(['message' => 'Anda harus berusia 18 tahun ke atas untuk mengakses halaman ini.'], 403);
+        } 
+
         return $next($request);
     }
 }
